@@ -1,0 +1,208 @@
+/* Tüm elementler için varsayılan kenar boşluklarını ve kutusal modeli sıfırlar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Sayfada kullanılacak yazı tipini ayarlar */
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%); /* Arkaplana degradé renk verir */
+    min-height: 100vh; /* Sayfanın en az ekran yüksekliğinde olmasını sağlar */
+    padding: 20px; /* İçerik kenarından boşluk bırakır */
+    color: #333; /* Yazı rengini koyu gri yapar */
+}
+
+.app {
+    max-width: 700px; /* Uygulamanın genişliğini sınırlar */
+    margin: 0 auto; /* Uygulamayı yatay olarak ortalar */
+}
+
+header {
+    text-align: center; /* Başlık içeriğini ortalar */
+    margin-bottom: 30px; /* Başlık ile sonraki içerik arasında boşluk bırakır */
+}
+
+h1 {
+    font-size: 2.5rem; /* Ana başlık boyutunu büyütür */
+    margin-bottom: 10px; /* Başlık ile alt yazı arasında boşluk bırakır */
+    color: #d6336c; /* Başlık rengini pembe-kırmızı yapar */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1); /* Başlığa hafif gölge ekler */
+}
+
+p {
+    font-size: 1.1rem; /* Açıklama yazı boyutunu ayarlar */
+    opacity: 0.9; /* Yazıyı biraz saydam yapar */
+}
+
+.card {
+    background: white; /* Kart arkaplanını beyaz yapar */
+    border-radius: 16px; /* Köşeleri yuvarlatır */
+    padding: 25px; /* İçerik kenarından boşluk bırakır */
+    margin-bottom: 25px; /* Kartlar arası boşluk bırakır */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15); /* Karta gölge ekler (derinlik verir) */
+    border: 1px solid rgba(255,255,255,0.5); /* İnce beyaz kenar çizer */
+}
+
+.card h2 {
+    margin-bottom: 20px; /* Bölüm başlığı ile içerik arasında boşluk bırakır */
+    color: #d6336c; /* Bölüm başlık rengini ayarlar */
+    font-size: 1.5rem; /* Bölüm başlık boyutunu ayarlar */
+    border-bottom: 2px solid #ffe5e5; /* Başlığın altına çizer */
+    padding-bottom: 10px; /* Çizgi ile yazı arasında boşluk bırakır */
+}
+
+form {
+    display: flex; /* Form elemanlarını düzenli sıralar */
+    flex-direction: column; /* Elemanları dikey olarak sıralar */
+    gap: 15px; /* Elemanlar arası boşluk bırakır */
+}
+
+.input-group {
+    display: flex; /* Etiket ve inputu yan yana koyar */
+    flex-direction: column; /* Dikey sıralama */
+    gap: 6px; /* Etiket ile input arasında boşluk bırakır */
+}
+
+label {
+    font-weight: 600; /* Etiket yazısını kalın yapar */
+    font-size: 0.95rem; /* Etiket boyutunu ayarlar */
+    color: #555; /* Etiket rengini gri yapar */
+}
+
+input[type="text"],
+input[type="date"] {
+    padding: 12px; /* Inputun iç boşluğunu artırır */
+    border: 2px solid #ddd; /* İnce gri kenar çizer */
+    border-radius: 8px; /* Köşeleri yuvarlatır */
+    font-size: 1rem; /* Yazı boyutunu ayarlar */
+    outline: none; /* Odaklandığında varsayılan kenarlığı kaldırır */
+    transition: border-color 0.3s; /* Renk değişikliğini yumuşatır */
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+    border-color: #d6336c; /* Odaklandığında kenar rengini pembe yapar */
+}
+
+button[type="submit"] {
+    background: #d6336c; /* Buton arkaplan rengini pembe-kırmızı yapar */
+    color: white; /* Buton yazı rengini beyaz yapar */
+    border: none; /* Kenarlığı kaldırır */
+    padding: 14px; /* Butonun iç boşluğunu artırır */
+    border-radius: 8px; /* Köşeleri yuvarlatır */
+    font-size: 1rem; /* Yazı boyutunu ayarlar */
+    font-weight: 600; /* Yazıyı kalın yapar */
+    cursor: pointer; /* Fare imleciyle üzerine gelindiğinde el işareti gösterir */
+    transition: background 0.3s, transform 0.1s; /* Renk ve boyut değişikliğini yumuşatır */
+}
+
+button[type="submit"]:hover {
+    background: #b52a5a; /* Fare üzerine gelindiğinde rengi koyulaştırır */
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98); /* Tıklandığında biraz küçülür (basma etkisi) */
+}
+
+.controls {
+    display: flex; /* Kontrol elemanlarını yan yana sıralar */
+    gap: 20px; /* Elemanlar arası boşluk bırakır */
+    align-items: center; /* Dikey ortalama */
+    margin-bottom: 20px; /* Aşağıdaki içerikle boşluk bırakır */
+    flex-wrap: wrap; /* Genişlik azaldığında alt satıra geçmeye izin verir */
+}
+
+label input[type="checkbox"] {
+    margin-right: 8px; /* Onay kutusu ile yazı arasında boşluk bırakır */
+    cursor: pointer; /* Tıklanabilir olduğunu gösterir */
+}
+
+select {
+    padding: 10px; /* Seçme kutusunun iç boşluğunu artırır */
+    border: 2px solid #ddd; /* İnce gri kenar çizer */
+    border-radius: 8px; /* Köşeleri yuvarlatır */
+    font-size: 0.95rem; /* Yazı boyutunu ayarlar */
+    background: white; /* Arkaplanı beyaz yapar */
+    cursor: pointer; /* Tıklanabilir olduğunu gösterir */
+    outline: none; /* Odakta varsayılan kenarlığı kaldırır */
+}
+
+.birthday-list,
+.reminder-list {
+    display: flex; /* Liste elemanlarını düzenler */
+    flex-direction: column; /* Dikey sıralama */
+    gap: 12px; /* Elemanlar arası boşluk bırakır */
+}
+
+.birthday-item,
+.reminder-item {
+    display: flex; /* Öğe içeriğini yan yana sıralar */
+    justify-content: space-between; /* İçeriği iki yana yayar */
+    align-items: center; /* Dikey ortalama */
+    background: #f9f9f9; /* Öğe arkaplanını açık gri yapar */
+    padding: 14px 18px; /* İç boşlukları ayarlar */
+    border-radius: 10px; /* Köşeleri yuvarlatır */
+    border: 1px solid #eee; /* İnce kenar çizer */
+    animation: fadeIn 0.4s ease; /* Öğe eklendiğinde yumuşak görünüş efekti */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); } /* Başlangıç: saydam ve aşağıda */
+    to { opacity: 1; transform: translateY(0); } /* Bitiş: görünür ve normal konumda */
+}
+
+.item-info {
+    display: flex; /* Bilgiyi yan yana sıralar */
+    flex-direction: column; /* Dikey sıralama */
+}
+
+.item-name {
+    font-weight: 600; /* İsmi kalın yapar */
+    font-size: 1.1rem; /* İsim boyutunu ayarlar */
+    color: #333; /* İsim rengini koyu gri yapar */
+}
+
+.item-date {
+    font-size: 0.9rem; /* Tarih boyutunu küçültür */
+    color: #777; /* Tarih rengini gri yapar */
+}
+
+.item-days {
+    font-weight: 700; /* Gün sayısını kalın yapar */
+    color: #d6336c; /* Gün sayısı rengini pembe-kırmızı yapar */
+    font-size: 1rem; /* Gün sayısı boyutunu ayarlar */
+}
+
+.delete-btn {
+    background: #e74c3c; /* Sil buton arkaplan rengini kırmızı yapar */
+    color: white; /* Yazı rengini beyaz yapar */
+    border: none; /* Kenarlığı kaldırır */
+    padding: 6px 12px; /* İç boşlukları ayarlar */
+    border-radius: 6px; /* Köşeleri yuvarlatır */
+    font-size: 0.85rem; /* Yazı boyutunu küçültür */
+    cursor: pointer; /* Tıklanabilir olduğunu gösterir */
+    transition: background 0.3s; /* Renk değişikliğini yumuşatır */
+}
+
+.delete-btn:hover {
+    background: #c0392b; /* Fare üzerine gelindiğinde koyu kırmızı yapar */
+}
+
+.empty {
+    text-align: center; /* Mesajı ortalar */
+    color: #999; /* Mesaj rengini gri yapar */
+    font-style: italic; /* Yazıyı italik yapar */
+    padding: 20px; /* İç boşluk bırakır */
+}
+
+.reminder-item {
+    background: #fff5f5; /* Hatırlatma arkaplanını çok açık kırmızı yapar */
+    border-left: 4px solid #d6336c; /* Sol kenara kalın pembe çizer */
+}
+
+@media (max-width: 600px) { /* Ekran genişliği 600px'den küçük olduğunda uygulanır */
+    body { padding: 10px; /* Kenar boşluklarını küçültür */ }
+    .controls { flex-direction: column; align-items: flex-start; gap: 10px; /* Kontrolleri dikey sıralar */ }
+    .birthday-item, .reminder-item { flex-direction: column; align-items: flex-start; gap: 10px; /* Öğeleri dikey sıralar */ }
+}

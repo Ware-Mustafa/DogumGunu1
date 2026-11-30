@@ -1,0 +1,56 @@
+<!DOCTYPE html> <!-- HTML5 belgesi olduğunu tarayıcıya bildirir -->
+<html lang="tr"> <!-- Sayfanın dilini Türkçe olarak tanımlar -->
+<head>
+    <meta charset="UTF-8"> <!-- Karakter kodlamasını UTF-8 yapar (Türkçe karakterler için) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Mobil cihazlarda uyumlu görünüm sağlar -->
+    <title>Doğum Günü Hatırlatıcı</title> <!-- Tarayıcı sekmesinde görünen başlığı belirler -->
+    <link rel="stylesheet" href="style.css"> <!-- CSS stil dosyasını HTML sayfasına bağlar -->
+</head>
+<body>
+    <div class="app"> <!-- Tüm içeriği kapsayan ana konteyner -->
+        <header> <!-- Sayfa başlığı bölümü -->
+            <h1>🎂 Doğum Günü Hatırlatıcı</h1> <!-- Ana başlık -->
+            <p>Arkadaş ve aile üyelerinizin doğum günlerini kaydedin ve hatırlayın</p> <!-- Açıklama metni -->
+        </header>
+
+        <div class="card add-card"> <!-- Yeni kayıt ekleme kartı -->
+            <h2>Yeni Doğum Günü Ekle</h2> <!-- Bölüm başlığı -->
+            <form id="birthdayForm"> <!-- Kullanıcı girdisini toplayan form -->
+                <div class="input-group"> <!-- İsim input grubu -->
+                    <label for="name">İsim Soyisim:</label> <!-- Input için etiket -->
+                    <input type="text" id="name" placeholder="Örn: Ahmet Yılmaz" required> <!-- İsim girme alanı, zorunlu -->
+                </div>
+                <div class="input-group"> <!-- Tarih input grubu -->
+                    <label for="date">Doğum Günü (Gün-Ay):</label> <!-- Input için etiket -->
+                    <input type="date" id="date" required> <!-- Tarih seçme alanı, zorunlu -->
+                </div>
+                <button type="submit" id="addBtn">Ekle</button> <!-- Formu gönderip kaydı ekleyen buton -->
+            </form>
+        </div>
+
+        <div class="controls"> <!-- Ayar ve sıralama kontrolleri -->
+            <label> <!-- Geçmiş kayıtlar için onay kutusu -->
+                <input type="checkbox" id="showPassed"> <!-- Geçen doğum günlerini gösterme seçeneği -->
+                Geçen doğum günlerini de göster
+            </label>
+            <select id="sortSelect"> <!-- Sıralama seçme menüsü -->
+                <option value="date">Tarihe göre sırala (yaklaşan önce)</option> <!-- Tarihe göre sıralama seçeneği -->
+                <option value="name">İsme göre sırala (A-Z)</option> <!-- İsme göre sıralama seçeneği -->
+            </select>
+        </div>
+
+        <div class="card list-card"> <!-- Kayıtlı doğum günleri listesi kartı -->
+            <h2>📋 Kayıtlı Doğum Günleri</h2> <!-- Bölüm başlığı -->
+            <div id="birthdayList" class="birthday-list"></div> <!-- Kayıtların ekleneceği boş alan -->
+            <div id="emptyMsg" class="empty">Henüz kayıtlı doğum günü yok.</div> <!-- Kayıt yokken gösterilecek mesaj -->
+        </div>
+
+        <div class="card reminder-card"> <!-- Yaklaşan hatırlatma listesi kartı -->
+            <h2>⏰ Yaklaşan Hatırlatmalar</h2> <!-- Bölüm başlığı -->
+            <div id="reminderList" class="reminder-list"></div> <!-- Hatırlatmaların ekleneceği boş alan -->
+        </div>
+    </div>
+
+    <script src="script.js"></script> <!-- JavaScript mantık dosyasını HTML sayfasına bağlar -->
+</body>
+</html>
