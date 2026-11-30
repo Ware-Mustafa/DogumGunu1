@@ -1,5 +1,14 @@
 // Doğum günleri verilerini tarayıcının localStorage'dan yükler; yoksa boş dizi başlatır
-let birthdays = JSON.parse(localStorage.getItem('birthdays')) || [];
+let birthdays = [];
+try {
+    birthdays = JSON.parse(localStorage.getItem('birthdays')) || [];
+} catch (e) {
+    // Bozuk kayıt olursa uygulamanın çökmesini engeller
+    birthdays = [];
+}
+
+// Yeni kayıtlar için benzersiz ID üretmek amacıyla sayaç başlatır
+let nextBirthdayId = Date.now();
 
 // Sayfadaki HTML elementlerini JavaScript'e çeker
 const form = document.getElementById('birthdayForm'); // Ekleme formu
@@ -24,7 +33,7 @@ form.addEventListener('submit', function(e) {
     const monthDay = parts[1] + '-' + parts[2]; // Sadece ay-gün saklar (her yıl tekrar ettiği için yıl gerekmez)
 
     const newBirthday = {
-        id: Date.now(), // Benzersiz ID için şu anki zamanı milisaniye cinsinden kullanır
+        id: nextBirthdayId++, // Benzersiz ID için her kayıtta bir artan sayacı kullanır
         name: name, // Kişinin adı
         date: monthDay // Saklanan "AA-GG" tarihi
     };
@@ -48,30 +57,65 @@ function deleteBirthday(id) {
     render(); // Ekranı günceller
 }
 
+// Belirtilen yıl için doğum günü tarihini oluşturur
+function dateInYear(year, month, day) {
+    const date = new Date(year, month - 1, day); // Ay 0'dan başladığı için 1 çıkarılır
+
+    // 29 Şubat artık yıl olmayan yıllarda 1 Mart'a kaymasın, ayın son günü kabul edilsin
+    if (date.getMonth() !== month - 1) {
+        return new Date(year, month, 0);
+    }
+
+    return date;
+}
+
 // Bir tarih için "bu yılki" doğum gününü oluşturur
 function thisYearDate(month, day) {
     const now = new Date(); // Şu anki tarih
-    return new Date(now.getFullYear(), month - 1, day); // Ay 0'dan başladığı için 1 çıkarılır
+    return dateInYear(now.getFullYear(), month, day); // Bu yılki tarihi döndürür
 }
 
 // Seçilen doğum gününe kaç gün kaldığını hesaplar
 function daysUntil(month, day) {
     const now = new Date(); // Şimdi
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // Bugünün başlangıcı (00:00)
     let target = thisYearDate(month, day); // Önce bu yılki tarihi hedef alır
 
     // Eğer bu yılki doğum günü zaten geçtiyse, hedefi gelecek yıla kaydırır
-    if (target < now) {
-        target = new Date(now.getFullYear() + 1, month - 1, day);
+    if (target < today) {
+        target = dateInYear(now.getFullYear() + 1, month, day);
     }
 
-    const diff = target - now; // İki tarih arasındaki farkı milisaniye cinsinden hesaplar
-    return Math.ceil(diff / (1000 * 60 * 60 * 24)); // Farkı güne çevirir, yukarı yuvarlar
+    const diff = target - today; // İki tarih arasındaki farkı milisaniye cinsinden hesaplar
+    return Math.round(diff / (1000 * 60 * 60 * 24)); // Farkı güne çevirir (yaz saati geçişlerine karşı yuvarlar)
 }
 
 // Doğum yılı bu yıl mı geçti kontrol eder (geçmiş kayıtları gizlemek için)
 function isPassedThisYear(month, day) {
     const now = new Date();
-    return thisYearDate(month, day) < now;
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // Bugünün başlangıcı
+    return thisYearDate(month, day) < today; // Bugünkü doğum günü geçmiş sayılmaz
+}
+
+// Kalan gün sayısını kullanıcıya anlaşılır bir metne çevirir
+function daysLabel(days) {
+    if (days === 0) return 'Bugün 🎉';
+    if (days === 1) return 'Yarın';
+    return days + ' gün sonra';
+}
+
+// İsimlerdeki HTML karakterlerini kaçırarak zararlı kod çalışmasını engeller
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, function(char) {
+        const chars = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        };
+        return chars[char];
+    });
 }
 
 // Ekrandaki her iki listeyi de çizen ana fonksiyon
@@ -82,7 +126,7 @@ function render() {
     // Sıralama seçimine göre kopyayı oluşturur ve sıralar
     const sorted = [...birthdays].sort((a, b) => {
         if (sortSelect.value === 'name') {
-            return a.name.localeCompare(b.name); // İsme göre A-Z alfabetik sıralama (Türkçe uyumlu)
+            return a.name.localeCompare(b.name, 'tr'); // İsme göre A-Z alfabetik sıralama (Türkçe uyumlu)
         }
 
         // Tarihe göre: yaklaşanlar önce (kalan gün sayısına göre sıralar)
@@ -93,12 +137,7 @@ function render() {
 
     // ---------- Kayıtlı Doğum Günleri listesi ----------
     birthdayList.innerHTML = ''; // Önceki içeriği temizler
-
-    if (sorted.length === 0) {
-        emptyMsg.style.display = 'block'; // Kayıt yoksa boş mesajı gösterir
-    } else {
-        emptyMsg.style.display = 'none'; // Kayıt varsa mesajı gizler
-    }
+    let visibleCount = 0; // Ekranda gösterilen kayıt sayısı
 
     sorted.forEach(b => {
         const [m, d] = b.date.split('-').map(Number); // Kayıtın ay ve gününü sayıya çevirir
@@ -107,19 +146,30 @@ function render() {
         // Eğer "geçenleri göster" seçili değilse ve bu yılki tarih geçtiyse, bu kaydı atlar
         if (!showAll && isPassedThisYear(m, d)) return;
 
+        visibleCount++; // Görünen kayıt sayısını artırır
         const el = document.createElement('div'); // Yeni bir liste ögesi oluşturur
         el.className = 'birthday-item'; // CSS sınıfı atar
 
         el.innerHTML = `
             <div class="item-info">
-                <div class="item-name">${b.name}</div> <!-- Kişinin ismini gösterir -->
+                <div class="item-name">${escapeHtml(b.name)}</div> <!-- Kişinin ismini gösterir -->
                 <div class="item-date">${d}/${m}</div> <!-- Gün/Ay formatında tarihi gösterir -->
             </div>
-            <div class="item-days">${days} gün sonra</div> <!-- Doğum güne kalan günü gösterir -->
+            <div class="item-days">${daysLabel(days)}</div> <!-- Doğum güne kalan günü gösterir -->
             <button class="delete-btn" onclick="deleteBirthday(${b.id})">Sil</button> <!-- Kaydı silen buton -->
         `;
         birthdayList.appendChild(el); // Oluşturulan ögeyi listeye ekler
     });
+
+    // Hiç görünen kayıt yoksa boş mesajı gösterir
+    if (visibleCount === 0) {
+        emptyMsg.textContent = birthdays.length === 0
+            ? 'Henüz kayıtlı doğum günü yok.'
+            : 'Geçen doğum günleri gizli. Göstermek için yukarıdaki kutuyu işaretleyin.';
+        emptyMsg.style.display = 'block';
+    } else {
+        emptyMsg.style.display = 'none'; // Kayıt varsa mesajı gizler
+    }
 
     // ---------- Yaklaşan Hatırlatmalar listesi ----------
     reminderList.innerHTML = ''; // Önceki içeriği temizler
@@ -142,8 +192,8 @@ function render() {
             el.className = 'reminder-item'; // CSS sınıfı atar
             el.innerHTML = `
                 <div class="item-info">
-                    <div class="item-name">🎉 ${b.name}</div> <!-- Emoji ile birlikte ismi gösterir -->
-                    <div class="item-date">${d}/${m} - ${days} gün sonra</div> <!-- Tarih ve kalan günü gösterir -->
+                    <div class="item-name">🎉 ${escapeHtml(b.name)}</div> <!-- Emoji ile birlikte ismi gösterir -->
+                    <div class="item-date">${d}/${m} - ${daysLabel(days)}</div> <!-- Tarih ve kalan günü gösterir -->
                 </div>
             `;
             reminderList.appendChild(el); // Hatırlatma ögesini listeye ekler
