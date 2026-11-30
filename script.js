@@ -1,7 +1,9 @@
 // Doğum günleri verilerini tarayıcının localStorage'dan yükler; yoksa boş dizi başlatır
 let birthdays = [];
 try {
-    birthdays = JSON.parse(localStorage.getItem('birthdays')) || [];
+    const savedBirthdays = JSON.parse(localStorage.getItem('birthdays'));
+    // Kayıtlı veri bir dizi değilse boş liste kullanır
+    birthdays = Array.isArray(savedBirthdays) ? savedBirthdays : [];
 } catch (e) {
     // Bozuk kayıt olursa uygulamanın çökmesini engeller
     birthdays = [];

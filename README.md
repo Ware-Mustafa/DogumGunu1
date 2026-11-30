@@ -35,7 +35,8 @@ DogumGunuHatirlatici/
 ├── index.html   # Sayfa yapısı ve arayüz
 ├── style.css    # Tasarım ve responsive stiller
 ├── script.js    # Ekleme, silme, sıralama ve hatırlatma mantığı
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## 💻 Yerel Çalıştırma
